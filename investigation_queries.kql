@@ -1,0 +1,96 @@
+// INCIDENT FC-1701
+// Fleet Command Identity Compromise Investigation
+// Run one numbered query at a time in Microsoft Sentinel Logs.
+
+
+// QUERY 1 — COMPLETE AUTHENTICATION TIMELINE
+
+_GetWatchlist('FC1701_SigninEvidence')
+| extend EventTime = todatetime(Timestamp)
+| sort by EventTime asc
+| project EventTime, EventId, UserPrincipalName, IPAddress, Location,
+          Application, ResultType, ResultDescription, Device,
+          TrustType, RiskLevel, ConditionalAccessStatus
+
+
+// QUERY 2 — FAILED PASSWORD AND MFA ACTIVITY
+
+_GetWatchlist('FC1701_SigninEvidence')
+| extend EventTime = todatetime(Timestamp)
+| where UserPrincipalName == "captain.reyes@fleetcommand.lab"
+| where ResultType != "0"
+| sort by EventTime asc
+| project EventTime, IPAddress, Location, ResultType,
+          ResultDescription, Device, RiskLevel,
+          ConditionalAccessStatus
+
+
+// QUERY 3 — HIGH-RISK SUCCESSFUL SIGN-INS
+
+_GetWatchlist('FC1701_SigninEvidence')
+| extend EventTime = todatetime(Timestamp)
+| where UserPrincipalName == "captain.reyes@fleetcommand.lab"
+| where ResultType == "0"
+| where RiskLevel == "high" or TrustType == "Unmanaged"
+| sort by EventTime asc
+| project EventTime, IPAddress, Location, Application,
+          Device, TrustType, RiskLevel,
+          ConditionalAccessStatus
+
+
+// QUERY 4 — SOURCE IP AND LOCATION SUMMARY
+
+_GetWatchlist('FC1701_SigninEvidence')
+| where UserPrincipalName == "captain.reyes@fleetcommand.lab"
+| summarize Attempts = count(),
+            Applications = make_set(Application),
+            Devices = make_set(Device)
+            by IPAddress, Location, RiskLevel, TrustType
+| sort by Attempts desc
+
+
+// QUERY 5 — POSSIBLE IMPOSSIBLE-TRAVEL EVENTS
+
+_GetWatchlist('FC1701_SigninEvidence')
+| extend EventTime = todatetime(Timestamp)
+| where UserPrincipalName == "captain.reyes@fleetcommand.lab"
+| where ResultType == "0"
+| sort by EventTime asc
+| serialize
+| extend PreviousTime = prev(EventTime),
+         PreviousLocation = prev(Location),
+         PreviousIP = prev(IPAddress)
+| extend MinutesSincePrevious =
+         datetime_diff("minute", EventTime, PreviousTime)
+| where Location != PreviousLocation
+| where MinutesSincePrevious between (0 .. 60)
+| project EventTime, Location, IPAddress,
+          PreviousTime, PreviousLocation, PreviousIP,
+          MinutesSincePrevious, Application, Device
+
+
+// QUERY 6 — APPLICATIONS ACCESSED AFTER COMPROMISE
+
+_GetWatchlist('FC1701_SigninEvidence')
+| extend EventTime = todatetime(Timestamp)
+| where UserPrincipalName == "captain.reyes@fleetcommand.lab"
+| where EventTime >= datetime(2026-08-25T04:04:00Z)
+| where ResultType == "0"
+| sort by EventTime asc
+| project EventTime, Application, IPAddress, Location,
+          Device, TrustType, RiskLevel,
+          ConditionalAccessStatus
+
+
+// QUERY 7 — INCIDENT SEVERITY SUMMARY
+
+_GetWatchlist('FC1701_SigninEvidence')
+| where UserPrincipalName == "captain.reyes@fleetcommand.lab"
+| summarize TotalEvents = count(),
+            FailedEvents = countif(ResultType != "0"),
+            SuccessfulEvents = countif(ResultType == "0"),
+            HighRiskEvents = countif(RiskLevel == "high"),
+            UnmanagedDeviceEvents = countif(TrustType == "Unmanaged"),
+            UniqueIPs = dcount(IPAddress),
+            UniqueLocations = dcount(Location),
+            Applications = make_set(Application)

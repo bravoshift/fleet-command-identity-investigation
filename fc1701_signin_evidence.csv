@@ -1,0 +1,13 @@
+Timestamp,UserPrincipalName,IPAddress,Location,Application,ResultType,ResultDescription,Device,TrustType,RiskLevel,ConditionalAccessStatus,EventId
+2026-08-24T12:10:00Z,captain.reyes@fleetcommand.lab,192.0.2.25,Earth-Hartford,Microsoft 365,0,Success,UWING-W11,Managed,low,success,FC1701-001
+2026-08-24T12:14:00Z,captain.reyes@fleetcommand.lab,192.0.2.25,Earth-Hartford,Microsoft Teams,0,Success,UWING-W11,Managed,low,success,FC1701-002
+2026-08-25T03:57:00Z,captain.reyes@fleetcommand.lab,203.0.113.77,Romulus-Relay-7,Microsoft 365,50126,Invalid password,Unknown-Linux,Unmanaged,medium,notApplied,FC1701-003
+2026-08-25T03:58:00Z,captain.reyes@fleetcommand.lab,203.0.113.77,Romulus-Relay-7,Microsoft 365,50126,Invalid password,Unknown-Linux,Unmanaged,medium,notApplied,FC1701-004
+2026-08-25T03:59:00Z,captain.reyes@fleetcommand.lab,203.0.113.77,Romulus-Relay-7,Microsoft 365,50126,Invalid password,Unknown-Linux,Unmanaged,medium,notApplied,FC1701-005
+2026-08-25T04:01:00Z,captain.reyes@fleetcommand.lab,203.0.113.77,Romulus-Relay-7,Microsoft 365,500121,MFA challenge rejected,Unknown-Linux,Unmanaged,high,failure,FC1701-006
+2026-08-25T04:04:00Z,captain.reyes@fleetcommand.lab,203.0.113.77,Romulus-Relay-7,Microsoft 365,0,Success,Unknown-Linux,Unmanaged,high,notApplied,FC1701-007
+2026-08-25T04:07:00Z,captain.reyes@fleetcommand.lab,203.0.113.77,Romulus-Relay-7,Azure Portal,0,Success,Unknown-Linux,Unmanaged,high,notApplied,FC1701-008
+2026-08-25T04:11:00Z,captain.reyes@fleetcommand.lab,203.0.113.77,Romulus-Relay-7,Exchange Online,0,Success,Unknown-Linux,Unmanaged,high,notApplied,FC1701-009
+2026-08-25T04:18:00Z,captain.reyes@fleetcommand.lab,198.51.100.88,Neutral-Zone-Proxy,Azure Portal,0,Success,Unknown-Linux,Unmanaged,high,notApplied,FC1701-010
+2026-08-25T04:25:00Z,captain.reyes@fleetcommand.lab,192.0.2.25,Earth-Hartford,Microsoft Teams,0,Success,UWING-W11,Managed,low,success,FC1701-011
+2026-08-25T04:31:00Z,security.ops@fleetcommand.lab,192.0.2.40,Earth-Hartford,Microsoft Sentinel,0,Success,SOC-CONSOLE,Managed,low,success,FC1701-012
