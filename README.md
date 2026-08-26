@@ -7,6 +7,11 @@ A hands-on Microsoft Sentinel investigation of a simulated cloud-account takeove
 
 
 This project follows Incident \*\*FC-1701\*\*, in which a Fleet Command account experiences failed authentication attempts, successful high-risk cloud access, and impossible-travel activity. Synthetic identity telemetry was uploaded to Microsoft Sentinel, investigated with KQL, and documented through an incident-response report.
+Learn Through the Story
+
+Prefer learning through narrative?
+
+Read "The Seven-Minute Crossing" (episode-the-seven-minute-crossing.md), an original science-fiction retelling that explains the complete Sentinel investigation as a Fleet Command mission.
 
 
 
